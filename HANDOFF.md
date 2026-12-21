@@ -28,6 +28,11 @@ Written 2026-12-21. Reply language for the user: Thai, terse, no filler. Name th
 - Mockup draft pages 37277-37289 moved to WordPress trash (restorable about 30 days). HTML backup in this scratchpad folder `mockup_export/` (md5 checked).
 - All Thai text on homepage, footer, header top bar, product alts, cookie banner and Facebook login translated to English.
 - The custom Facebook login code was edited (20 text strings only, no logic). The original is stored server-side. Lint passed with `php -l`.
+- 925 Silver tag 503 re-checked 2026-12-21 (DB read): 12 of 12 products with "925" in the title carry it. New 925 Silver products still need tag 503 by hand to appear on the homepage. "ANATOMY EARRINGS (9K GOLD)" has no tag (inferred: gold, not silver).
+- Sock alt text re-checked 2026-12-21 (DB read): ids 37017 and 36612 now say "streetwear socks FUXURY".
+- Notice and secondary colours made mono 2026-12-21 via `woodmart/update-theme-setting`: `secondary-color` #3D3B38 (was #fbbc34), `success_notice_bg_color` #111211 (was #459647), `warning_notice_bg_color` #5C5A57 (was #E0B252). Live CSS on /shop/ confirmed the new values. `android_browser_bar_color` in preset 13 ("infinite-scrolling", applies to post 1451 only) set to #111211 (was rgb(131,183,53)) with `execute-php`; read back from the DB only, not checked on a live page.
+- Colour check 2026-12-21 (Chrome extension): /wishlist/ at 1920px and /, /shop/, a product page, /wishlist/, /cart/ at 390px (iframe) show no green or yellow computed colours and no horizontal overflow. Mobile home viewed by eye at two scroll positions, layout fine. Top bar shows on mobile in the 390px home view (the old note said it does not). Not verified: sale/success notice at runtime.
+- Promo popup (cms_block 724) is disabled (`promo_popup` false, no html block set) and has no green or yellow. Its text is still the Woodmart sample ("CONNECT TO WOODMART"): change it before enabling. WooCommerce email colours are grey/mono (base #111211); no theme email overrides. Rendered emails not viewed.
 
 ## Rollback
 - Every change was made through a change journal that keeps 30 days of history. Ask the site owner or an admin session to restore by operation if needed. Group ids are not published here.
@@ -35,12 +40,9 @@ Written 2026-12-21. Reply language for the user: Thai, terse, no filler. Name th
 ## Open items
 1. Newsletter success path never seen. Needs a real test address from the user. A test with a made-up address gave "Something went wrong" (inferred cause: Mailchimp rejects fake addresses; not verified).
 2. Facebook login not tested end to end (needs real Facebook account and cookie consent).
-3. New 925 Silver products must get tag 503 by hand to appear on the homepage.
-4. Sock alt text says "streetwear shoes" (category is Shoes). Could be "socks".
-5. Mobile full-page screenshots were checked by numbers only, not viewed. Header top bar does not show on mobile (original setting, unchanged).
-6. Wishlist page, popups and email templates were not checked for accent colour. Secondary colour #fbbc34 remains in Woodmart options.
-7. Thai alts removed may reduce Thai image-search traffic (no data to confirm).
-8. Optional: upload `mockup_export/` to Google Drive (needs user go-ahead).
+3. Mobile: /shop/ and product page were checked by numbers only, not viewed. Rendered emails and sale/success notices at runtime not viewed.
+4. Thai alts removed may reduce Thai image-search traffic (no data to confirm; check Search Console).
+5. Optional: upload `mockup_export/` to Google Drive (needs user go-ahead). A Drive search for "mockup" found nothing on 2026-12-21.
 
 ## Files in this repo
 - `mockups/` : 7 Mockup HTML files and meta.json (the pages are in the WordPress trash)
